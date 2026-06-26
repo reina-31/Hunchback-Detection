@@ -1,0 +1,13 @@
+{
+  "name": "neck-posture-reminder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local face-based neck posture reminder with an always-on-top desktop alert.",
+  "main": "main.js",
+  "scripts": {
+    "start": "set ELECTRON_RUN_AS_NODE=&& electron ."
+  },
+  "devDependencies": {
+    "electron": "^39.2.6"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>头颈姿势提醒</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="camera-panel">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="statusPill" class="status-pill">正在加载模型</div>
+        <div id="alertBox" class="alert hidden" role="dialog" aria-live="polite">
+          <h1>坐姿提醒</h1>
+          <p>你的头部好像保持前倾或低头一会儿了。稍微坐直，并让头部回到舒适位置吧。</p>
+          <div class="alert-actions">
+            <button id="adjustedBtn">已调整</button>
+            <button id="pauseBtn">暂停10分钟</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <header>
+          <h1>头颈姿势提醒</h1>
+          <p>基于人脸位置、脸部尺度和头部俯仰角的本地提醒工具。</p>
+        </header>
+
+        <section class="panel-section">
+          <div class="section-title">校准</div>
+          <button id="notificationBtn" class="secondary">启用悬浮提醒</button>
+          <p id="notificationText" class="muted compact">浏览器版使用系统通知，桌面版使用置顶悬浮提醒。</p>
+          <button id="calibrateBtn" class="primary">开始8秒校准</button>
+          <div id="calibrationProgress" class="progress">
+            <span></span>
+          </div>
+          <p id="calibrationText" class="muted">坐直，自然看向平时工作的屏幕区域。</p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">状态</div>
+          <div class="metric-list">
+            <div>
+              <span>眼睛下移</span>
+              <strong id="eyeDropValue">--</strong>
+            </div>
+            <div>
+              <span>脸部放大</span>
+              <strong id="faceScaleValue">--</strong>
+            </div>
+            <div>
+              <span>低头角度</span>
+              <strong id="pitchValue">--</strong>
+            </div>
+            <div>
+              <span>转头角度</span>
+              <strong id="yawValue">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">规则</div>
+          <div class="rule-grid">
+            <label>
+              眼睛下移
+              <input id="eyeDropThreshold" type="number" min="0.04" max="0.25" step="0.01" value="0.11" />
+            </label>
+            <label>
+              脸部放大
+              <input id="faceScaleThreshold" type="number" min="1.02" max="1.4" step="0.01" value="1.12" />
+            </label>
+            <label>
+              低头角度
+              <input id="pitchThreshold" type="number" min="4" max="25" step="1" value="11" />
+            </label>
+            <label>
+              持续秒数
+              <input id="holdSeconds" type="number" min="3" max="20" step="1" value="8" />
+            </label>
+          </div>
+          <label class="check-row">
+            <input id="invertPitch" type="checkbox" />
+            低头方向反向
+          </label>
+        </section>
+
+        <section class="panel-section note">
+          <div class="section-title">说明</div>
+          <p>这个工具检测的是头部下沉、前伸和低头。普通摄像头只拍到脸时，不能可靠判断胸背弯曲或肩膀前扣。</p>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
